@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(FruitMusic VERSION 0.8.0 LANGUAGES CXX)
+project(FruitMusic VERSION 0.8.1 LANGUAGES CXX)
 if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
   message(FATAL_ERROR "Fruit Music requires MSVC x64.")
 endif()
@@ -34,7 +34,7 @@ install(TARGETS fruit_radio_probe fruit_station_planner LIBRARY DESTINATION plug
 install(DIRECTORY runtime/ DESTINATION .)
 install(FILES LICENSE NOTICE.md PHONE-KIT-LICENSE-MIT.txt PHONE-KIT-NOTICE.md README.md DESTINATION docs/FruitMusic)
 install(DIRECTORY native third_party tests DESTINATION docs/FruitMusic/source)
-install(FILES CMakeLists.txt package.ps1 .gitignore DESTINATION docs/FruitMusic/source)
+install(FILES CMakeLists.txt package.ps1 phone-kit-0.3.0.json .gitignore DESTINATION docs/FruitMusic/source)
 install(FILES docs/station.png docs/home.png docs/playlist.png DESTINATION docs/FruitMusic/docs)
 install(FILES INSTALL.md DESTINATION .)
 

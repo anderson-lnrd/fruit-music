@@ -14,7 +14,13 @@ Build a playlist on the in-game phone and listen to it on the **Fruit Music** ra
 
 [Installation and removal · English / Português](INSTALL.md) · [Credits](NOTICE.md)
 
-This beta targets Windows x64, VODKA, GTA VI 1.0.2.1 in single-player, VISE 1.0.1 with Luau and texture support, WebView2 and Phone Kit 0.3.0. Install Phone Kit first and back up its runtime before applying the Fruit Music version. Use the release ZIP for installation.
+Open the release ZIP in **6Mods Installer**. The installer uses your selected VISE folder. Phone Kit 0.3.0 is included, with a shared runtime adapted for the splash screen and phone feedback. Back up any custom Phone Kit runtime before installing.
+
+### Compatibility
+
+The package uses relative paths under `bin/`. 6Mods selects the VISE directory configured for the player's runner. The reference environment is Windows x64, VODKA, VISE 1.0.1 including Luau, the UI library and the texture plugin, and GTA VI 1.0.2.1 in single-player. Other ports need the same executable build, a compatible VISE host and the same phone, radio and texture interfaces. Cross-port gameplay remains unverified.
+
+### First playlist
 
 1. Open the phone while a radio song is playing. Select **Add to playlist**, or browse the catalog.
 2. Create or open a playlist. Choose **Set as station playlist** once the tracks are confirmed.
@@ -30,13 +36,13 @@ The phone supports English, Brazilian Portuguese, Spanish, French and German. Pl
 
 ## Build the release
 
-Install Visual Studio 2022 with Desktop development with C++, Windows SDK and CMake 3.24 or later. Open PowerShell in the repository root and run
+Install Visual Studio 2022 with Desktop development with C++, the Windows SDK and CMake 3.24 or later. Download the original [Phone Kit 0.3.0 release ZIP](https://github.com/dazacode/phone-kit/releases/tag/v0.3.0) and save the Phone Kit archive as `phone-kit-0.3.0.zip` at the repository root. To point to a different location use `-PhoneKitZip`. Open PowerShell in the repository root and run
 
 ```powershell
 .\package.ps1
 ```
 
-The script configures an x64 Release build, compiles both plugins, runs seven CTest checks and writes `dist/Fruit-Music-0.8.0.zip`. Build outputs stay under `build/`. The SDK header and controller sources are included under `third_party/`. Phone Kit and VISE are external runtime dependencies.
+The script configures an x64 Release build, compiles both plugins, runs seven CTest checks and writes `dist/Fruit-Music-0.8.1.zip`. Build outputs stay under `build/`. The SDK header and controller sources are included under `third_party/`. The build verifies the six Phone Kit files against `phone-kit-0.3.0.json` before bundling them. VISE and WebView2 are external dependencies.
 
 | Directory | Purpose |
 | --- | --- |

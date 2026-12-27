@@ -42,3 +42,5 @@ O código de Fruit Music é distribuído sob GNU GPL versão 3. Os arquivos de t
 - VISE SDK, cabeçalho vise.h de letilav0. A licença MIT está em third_party/vise/LICENSE.
 - O leitor de controle em third_party/controller é distribuído sob GPL-3.0. As adaptações da estação e do HUD são específicas para Fruit Music.
 - Os créditos do catálogo também acompanham o aplicativo. O pacote usa identificadores de faixas e uma textura própria da estação. O áudio vem da instalação do jogador.
+
+O pacote inclui o plugin, o host e o SDK originais do Phone Kit 0.3.0 sob a licença MIT, com o runtime adaptado de Fruit Music. Os seis arquivos originais são conferidos com o manifesto phone-kit-0.3.0.json durante o empacotamento.
